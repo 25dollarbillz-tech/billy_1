@@ -1,0 +1,36 @@
+import random
+
+
+def simple_ai_response(user_text: str) -> str:
+    """Return a simple, rule-based reply."""
+    text = user_text.strip().lower()
+
+    if not text:
+        return "Say something, and I'll respond."
+    if "hello" in text or "hi" in text:
+        return "Hi! How can I help?"
+    if "name" in text:
+        return "I'm a tiny rule-based assistant."
+    if "time" in text:
+        return "I can't check the clock, but I can chat."
+
+    fallback = [
+        "Interesting. Tell me more.",
+        "Got it. What should we do next?",
+        "I'm here to help. What's your goal?",
+    ]
+    return random.choice(fallback)
+
+
+def main() -> None:
+    print("Simple AI (type 'quit' to exit)")
+    while True:
+        user_text = input("> ")
+        if user_text.strip().lower() in {"quit", "exit"}:
+            print("Goodbye!")
+            break
+        print(simple_ai_response(user_text))
+
+
+if __name__ == "__main__":
+    main()
